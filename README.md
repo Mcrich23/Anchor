@@ -18,3 +18,8 @@ Here is my super rushed demo 😅.
 
 https://github.com/user-attachments/assets/beb6a3f1-38db-4475-8765-00a0d28a4164
 
+## Building Anchor
+
+Open [Anchor.swiftpm](Anchor.swiftpm) in Swift Playgrounds on iPad to explore the challenge submission. Open [Anchor.xcodeproj](Anchor.xcodeproj) in Xcode to run or archive the App Store version. Both use the Swift files, asset catalog, and audio in the playground folder, so edits to those files show up in both builds. If you add a file in Playgrounds, add it to the Anchor target in Xcode too.
+
+The Xcode target adds the Declared Age Range entitlement. On iOS 26.4 and later, it requests an age range when iOS requires one and discards the response. The playground skips this check.

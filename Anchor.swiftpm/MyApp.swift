@@ -3,12 +3,18 @@ import SwiftData
 
 @main
 struct MyApp: App {
+    #if ANCHOR_XCODE_APP
+    @State private var startedAgeCheck = false
+    #endif
     @ObservedObject private var userResponseController = UserResponseController()
     @Environment(\.scenePhase) var scenePhase
     
     var body: some Scene {
         WindowGroup {
             OrientationObservationContainerView()
+                #if ANCHOR_XCODE_APP
+                .checkDeclaredAge(started: $startedAgeCheck)
+                #endif
                 .fontDesign(.rounded)
                 .modelContainer(for: [MedicationLog.self, MedicationLogMed.self, Medication.self], isAutosaveEnabled: true)
                 .environment(\.userInterfaceIdiom, UIDevice.current.userInterfaceIdiom)
